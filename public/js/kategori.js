@@ -1,0 +1,128 @@
+document.addEventListener("DOMContentLoaded", function () {
+    const optionButtons = document.querySelectorAll(".btn-options");
+
+    optionButtons.forEach((btn) => {
+        btn.addEventListener("click", function (e) {
+            // 1. Mencegah link kartu produk ikut terklik
+            e.preventDefault();
+            e.stopPropagation();
+
+            // 2. Tutup semua popup lain yang sedang terbuka terlebih dahulu
+            document.querySelectorAll(".options-popup").forEach((popup) => {
+                // Jika popup tersebut bukan milik tombol yang sedang diklik, sembunyikan
+                if (popup !== btn.nextElementSibling) {
+                    popup.classList.add("hidden");
+                }
+            });
+
+            // 3. Tampilkan/sembunyikan popup milik tombol yang diklik
+            const popup = btn.nextElementSibling;
+            if (popup && popup.classList.contains("options-popup")) {
+                popup.classList.toggle("hidden");
+            }
+        });
+    });
+
+    // 4. Fitur pintar: Tutup popup jika user mengklik area kosong di mana saja
+    document.addEventListener("click", function () {
+        document.querySelectorAll(".options-popup").forEach((popup) => {
+            popup.classList.add("hidden");
+        });
+    });
+
+    // ================= FITUR WISHLIST (AJAX) =================
+    window.toggleWishlist = function (element) {
+        // Ambil ID dari atribut data-id tombol yang diklik
+        const productId = element.getAttribute("data-id");
+
+        const csrfToken = document.querySelector('meta[name="csrf-token"]');
+
+        if (!csrfToken) {
+            console.error("CSRF token tidak ditemukan!");
+            return;
+        }
+
+        fetch("/wishlist/toggle", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRF-TOKEN": csrfToken.getAttribute("content"),
+                Accept: "application/json", // Meminta respons berformat JSON
+            },
+            body: JSON.stringify({ id_produk: productId }),
+        })
+            .then((response) => {
+                // Jika statusnya 401 (Unauthorized), berarti user belum login
+                if (response.status === 401) {
+                    window.location.href = "/login";
+                    throw new Error("Harap login terlebih dahulu");
+                }
+                if (!response.ok) {
+                    throw new Error("Terjadi kesalahan pada server");
+                }
+                return response.json();
+            })
+            .then((data) => {
+                if (data) {
+                    // Tampilkan notifikasi (Gunakan Custom Alert yang sudah kita buat sebelumnya)
+                    if (typeof showCustomAlert === "function") {
+                        showCustomAlert(data.message);
+                    } else {
+                        alert(data.message);
+                    }
+
+                    // Opsional: Berikan feedback visual sederhana pada tombol
+                    const textSpan = element.querySelector(".wishlist-text");
+                    if (data.status === "added") {
+                        if (textSpan) textSpan.style.color = "#ff0000"; // Berubah merah jika ditambah
+                        element.style.backgroundColor = "#fff0f0";
+                    } else {
+                        if (textSpan) textSpan.style.color = "inherit"; // Kembali normal jika dihapus
+                        element.style.backgroundColor = "transparent";
+                    }
+                }
+            })
+            .catch((error) => {
+                if (error.message !== "Harap login terlebih dahulu") {
+                    console.error("Error Wishlist:", error);
+                }
+            });
+    };
+
+    // ================= FITUR SHARE (WEB SHARE API) =================
+    window.bagikanProduk = function (element) {
+        // Ambil data dari atribut HTML dengan aman tanpa mengganggu editor
+        const namaProduk = element.getAttribute("data-nama");
+        const urlProduk = element.getAttribute("data-url");
+
+        if (navigator.share) {
+            navigator
+                .share({
+                    title: "Cek produk keren ini di Device.In!",
+                    text:
+                        "Saya menemukan " +
+                        namaProduk +
+                        " di Device.In. Yuk lihat detailnya!",
+                    url: urlProduk,
+                })
+                .then(() => console.log("Berhasil dibagikan"))
+                .catch((error) =>
+                    console.log("Gagal membagikan atau dibatalkan", error),
+                );
+        } else {
+            // Fallback: Otomatis salin link ke clipboard jika browser tidak mendukung
+            const tempInput = document.createElement("input");
+            document.body.appendChild(tempInput);
+            tempInput.value = urlProduk;
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            if (typeof showCustomAlert === "function") {
+                showCustomAlert("Link produk berhasil disalin!");
+            } else {
+                alert("Link produk berhasil disalin!");
+            }
+        }
+    };
+});

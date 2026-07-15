@@ -1,0 +1,319 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Montserrat", sans-serif; /* Menggunakan font Montserrat */
+}
+body {
+    background-color: #fff;
+    color: #333;
+}
+a {
+    text-decoration: none;
+}
+.text-red {
+    color: #ff0000;
+}
+
+/* NAVBAR */
+.main-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    border-bottom: 2px solid #ff0000;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+.logo-img {
+    height: 30px;
+}
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+.nav-links a {
+    color: #000;
+    font-weight: bold;
+}
+.nav-links a.active {
+    color: #ff0000;
+}
+.search-box {
+    display: flex;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    padding: 5px 15px;
+    align-items: center;
+}
+.search-box input {
+    border: none;
+    outline: none;
+    width: 150px;
+}
+.search-box button {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+.search-box button img {
+    height: 15px;
+}
+
+/* NAVBAR BUTTONS (Auth) */
+.btn-outline-red {
+    border: 1px solid #ff0000;
+    color: #ff0000;
+    padding: 8px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+.btn-solid-red {
+    background-color: #ff0000;
+    color: #fff;
+    padding: 8px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-left: 10px;
+}
+.btn-logout {
+    background: none;
+    border: none;
+    color: #ff0000;
+    font-weight: bold;
+    cursor: pointer;
+}
+.cart-icon {
+    position: relative;
+    margin-right: 20px;
+}
+.cart-icon img {
+    height: 25px;
+}
+.cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    background-color: #ff0000;
+    color: #fff;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 50%;
+    border: 2px solid #fff; /* Memberikan efek garis tepi putih agar kontras dengan background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+.user-dropdown {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 25px; /* Jarak antar ikon */
+}
+
+.action-icon {
+    display: flex;
+    align-items: center;
+    position: relative; /* Penting untuk posisi badge keranjang */
+}
+
+.action-icon img {
+    height: 25px; /* Sesuaikan ukuran ikon seragam di sini */
+    object-fit: contain;
+}
+
+/* Modifikasi tombol logout agar transparan layaknya link/ikon biasa */
+.btn-logout-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: 0;
+}
+
+.btn-logout-icon img {
+    height: 25px;
+}
+
+.d-inline {
+    display: inline-flex;
+    margin: 0;
+}
+
+/* ================= CUSTOM MODAL LOGOUT ================= */
+
+/* Latar belakang gelap yang menutupi layar */
+.modal-overlay {
+    position: fixed; /* Membuatnya tetap di layar walau di-scroll */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Warna hitam transparan 50% */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* Memastikan popup berada di lapisan paling atas menutupi segalanya */
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+/* Class untuk menyembunyikan modal */
+.modal-overlay.hidden {
+    display: none;
+    opacity: 0;
+}
+
+/* Kotak putih popup */
+.modal-box {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px; /* Ukuran maksimal agar tidak terlalu lebar di PC */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    animation: slideDown 0.3s ease-out; /* Animasi muncul sederhana */
+}
+
+.modal-box h3 {
+    color: #000;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.modal-box p {
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+/* Penempatan tombol sejajar */
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* Gaya tombol */
+.btn-batal {
+    padding: 10px 25px;
+    background-color: #e0e0e0;
+    color: #333;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn-batal:hover {
+    background-color: #ccc;
+}
+
+.btn-ya {
+    padding: 10px 25px;
+    background-color: #ff0000;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn-ya:hover {
+    background-color: #cc0000;
+}
+
+/* Keyframe untuk efek animasi popup turun sedikit dari atas */
+@keyframes slideDown {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* FOOTER */
+.main-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 40px 50px;
+    background-color: #c4c4c4;
+    color: #000;
+    margin-top: 50px;
+}
+.footer-logo {
+    height: 40px;
+}
+.footer-center-left p {
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+.footer-center-right ul {
+    list-style: none;
+    margin-top: 10px;
+}
+.footer-center-right ul li a {
+    color: #ff0000;
+    font-size: 14px;
+}
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+.social-icons img {
+    height: 25px;
+    cursor: pointer;
+}
+
+/* ================= CUSTOM TOAST NOTIFICATION ================= */
+#custom-alert-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 99999; /* Pastikan selalu berada di lapisan paling atas */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none; /* Agar tidak menghalangi klik ke elemen di bawahnya */
+}
+
+.custom-alert-toast {
+    background-color: #fff;
+    border-left: 5px solid #ff0000; /* Garis merah Device.In */
+    color: #333;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    /* Animasi awal (tersembunyi di luar layar) */
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); /* Efek membal (bouncing) */
+}
+
+.custom-alert-toast.show {
+    /* Muncul ke dalam layar */
+    opacity: 1;
+    transform: translateX(0);
+}

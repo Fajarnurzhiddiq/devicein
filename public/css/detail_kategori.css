@@ -1,0 +1,130 @@
+/* ================= CONTAINER UTAMA ================= */
+.detail-kategori-container {
+    display: flex;
+    max-width: 1300px;
+    margin: 40px auto;
+    padding: 0 50px;
+    gap: 30px; /* Jarak antara sidebar dan konten utama */
+    align-items: flex-start;
+}
+
+/* ================= SIDEBAR PENGURUTAN ================= */
+.sidebar-sort {
+    width: 200px;
+    background-color: #f2f2f2;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    flex-shrink: 0; /* Mencegah sidebar mengecil */
+}
+
+.sort-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #000;
+}
+
+.sort-divider {
+    border: none;
+    border-top: 1px solid #ccc;
+    margin-bottom: 15px;
+}
+
+.sort-list {
+    list-style: none;
+}
+
+.sort-list li {
+    margin-bottom: 15px;
+}
+
+.sort-list li a {
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    display: block;
+}
+
+.sort-list li a:hover {
+    color: #ff0000;
+}
+
+.sort-list li a.active {
+    font-weight: bold;
+    color: #ff0000; /* Warna merah jika sedang aktif dipilih */
+}
+
+/* ================= KONTEN UTAMA & FILTER MEREK ================= */
+.main-content {
+    flex: 1; /* Mengisi sisa ruang yang ada di sebelah sidebar */
+    width: 100%;
+    overflow: hidden;
+}
+
+.brand-filter-container {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap; /* Jika layarnya kecil, tombol akan otomatis turun ke bawah */
+}
+
+.brand-btn {
+    padding: 10px 25px;
+    background-color: #fff;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    color: #333;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.brand-btn:hover {
+    border-color: #999;
+}
+
+.brand-btn.active-red {
+    background-color: #ff0000;
+    border-color: #ff0000;
+    color: #fff;
+}
+
+/* ================= GRID PRODUK ================= */
+.detail-grid {
+    display: grid;
+    /* Dibagi 4 kolom persis sesuai desain Anda */
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 50px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    color: #666;
+}
+
+/* ================= RESPONSIVE ================= */
+@media screen and (max-width: 991px) {
+    .detail-kategori-container {
+        flex-direction: column; /* Sidebar naik ke atas di layar kecil */
+    }
+    .sidebar-sort {
+        width: 100%;
+    }
+    .detail-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .detail-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .detail-kategori-container {
+        padding: 0 20px;
+    }
+}

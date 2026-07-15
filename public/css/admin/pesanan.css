@@ -1,0 +1,217 @@
+/* ================== MANAJEMEN PESANAN (pesanan.css) ================== */
+
+/* Grid Status Card Atas */
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+.status-card {
+    background: #fff;
+    padding: 15px 20px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.status-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: #666;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+.status-number {
+    font-size: 24px;
+    font-weight: bold;
+    color: #111;
+}
+
+/* Warna Khusus Teks */
+.text-blue {
+    color: #2980b9;
+}
+.text-yellow {
+    color: #d35400;
+}
+.text-purple {
+    color: #8e44ad;
+}
+.text-green {
+    color: #27ae60;
+}
+.text-red {
+    color: #c0392b;
+}
+.alert-bg {
+    background-color: #fffaf9;
+    border-color: #ffe0db;
+}
+
+/* Filter Bar */
+.filter-bar {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+    background: #fafafa;
+}
+.filter-form-pesanan {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.filter-left {
+    display: flex;
+    gap: 10px;
+}
+.search-box-pesanan {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 8px 15px;
+    border-radius: 6px;
+    width: 300px;
+}
+.search-box-pesanan input {
+    border: none;
+    outline: none;
+    margin-left: 10px;
+    width: 100%;
+    font-size: 13px;
+}
+
+/* Table Pesanan */
+.pesanan-table th {
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    padding: 15px 20px;
+    background: #fafafa;
+}
+.pesanan-table td {
+    font-size: 14px;
+    padding: 15px 20px;
+}
+
+/* Badge & Styling Kolom */
+.sub-text {
+    font-size: 11px;
+    color: #888;
+    margin-top: 5px;
+}
+.dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: middle;
+    background-color: currentColor; /* Rahasianya ada di sini! */
+}
+
+/* Variasi Badge */
+.badge-pending {
+    background: #fff3cd;
+    color: #856404;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.badge-success-light {
+    background: #eafaf1;
+    color: #27ae60;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.badge-danger-light {
+    background: #fdedec;
+    color: #c0392b;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.badge-warning-light {
+    background: #fef5e7;
+    color: #d35400;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.badge-purple-light {
+    background: #f4ecf8;
+    color: #8e44ad;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.badge-secondary-light {
+    background: #f2f3f4;
+    color: #555;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.btn-outline-sm {
+    text-decoration: none;
+    display: inline-block;
+}
+.btn-outline-sm:hover {
+    background: #f5f5f5;
+}
+
+/* ================== TOMBOL & HEADER ================== */
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-black {
+    background-color: #000;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+.btn-black:hover {
+    background-color: #333;
+}
+
+/* ================== DROPDOWN FILTER ================== */
+.filter-select {
+    border: 1px solid #ddd;
+    padding: 9px 15px;
+    border-radius: 8px;
+    outline: none;
+    background-color: #fff;
+    cursor: pointer;
+    color: #333;
+    font-size: 13px;
+    font-family: inherit;
+    transition: all 0.2s;
+}
+.filter-select:hover {
+    border-color: #bbb;
+}
+.filter-select:focus {
+    border-color: #111;
+}

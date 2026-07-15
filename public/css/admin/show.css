@@ -1,0 +1,360 @@
+/* ================== LAYOUT HALAMAN DETAIL (show.css) ================== */
+
+/* Header Area */
+.link-back {
+    color: #666;
+    text-decoration: none;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 10px;
+    transition: color 0.2s;
+}
+.link-back:hover {
+    color: #111;
+}
+.page-title {
+    font-size: 24px;
+    color: #111;
+    margin: 0 0 5px 0;
+}
+.page-subtitle {
+    color: #888;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Grid System */
+.pesanan-detail-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+    margin-top: 25px;
+}
+.detail-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e8e8e8;
+    padding: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.01);
+}
+.card-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 20px 0;
+    color: #111;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 15px;
+}
+.mt-20 {
+    margin-top: 20px;
+}
+
+/* Table Produk Detail */
+.table-responsive {
+    overflow-x: auto;
+}
+.detail-item-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.detail-item-table th {
+    padding: 12px 15px;
+    text-align: left;
+    background: #fafafa;
+    color: #555;
+    font-size: 13px;
+    border-radius: 6px;
+}
+.detail-item-table td {
+    padding: 15px;
+    border-bottom: 1px solid #f5f5f5;
+    vertical-align: middle;
+    font-size: 14px;
+    color: #333;
+}
+
+/* Elemen Produk di Tabel */
+.product-cell {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.product-img-detail {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid #eee;
+    background: #fff;
+}
+.product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.product-info strong {
+    color: #111;
+    font-size: 14px;
+}
+.text-muted {
+    color: #888;
+    font-size: 12px;
+}
+.text-center {
+    text-align: center;
+}
+.py-20 {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+/* Order Summary Box */
+.order-summary-box {
+    margin-top: 25px;
+    padding: 20px;
+    background: #fafbfc;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    width: 100%;
+    max-width: 400px;
+    float: right;
+}
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+.summary-label {
+    color: #666;
+}
+.summary-value {
+    color: #111;
+    font-weight: 500;
+}
+.total-row {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px dashed #ccc;
+    font-size: 18px;
+}
+.total-row .summary-label {
+    font-weight: 700;
+    color: #111;
+}
+.text-blue {
+    color: #2980b9;
+    font-weight: 700;
+}
+
+/* Clearfix untuk mengatasi float dari summary-box */
+.grid-left .detail-card::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* Kontrol Admin (Kanan) */
+.control-card {
+    background: #fafbfc;
+    border: 1px solid #e4e8ec;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+.mb-15 {
+    margin-bottom: 15px;
+}
+.mb-20 {
+    margin-bottom: 20px;
+}
+.form-label {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s;
+    background: #fff;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+.form-control:focus {
+    border-color: #111;
+}
+.select-status {
+    font-weight: 600;
+    color: #111;
+    cursor: pointer;
+}
+
+.btn-black.btn-full {
+    width: 100%;
+    justify-content: center;
+    padding: 14px;
+    font-size: 14px;
+    border-radius: 8px;
+    background: #111;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+.btn-black.btn-full:hover {
+    background: #333;
+}
+
+/* Info Pelanggan List */
+.info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.info-item {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
+}
+.info-item.border-none {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+.info-icon {
+    background: #f5f5f5;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+.info-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.info-label {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.info-value {
+    font-size: 14px;
+    color: #111;
+    line-height: 1.4;
+}
+.address-text {
+    color: #555;
+    font-size: 13.5px;
+}
+
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.btn-outline-filter {
+    background-color: #000;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+
+/* ================== ATURAN KHUSUS CETAK INVOICE (PDF) ================== */
+@media print {
+    /* 1. Sembunyikan semua elemen UI Admin yang tidak perlu dicetak */
+    .sidebar, 
+    .admin-sidebar, 
+    .admin-navbar,   /* <-- Ini dia pelakunya! */
+    header,          /* <-- Berjaga-jaga mematikan tag header */
+    .link-back, 
+    .btn-outline-filter, 
+    .control-card, 
+    .info-icon,
+    button, 
+    form {
+        display: none !important;
+    }
+
+    /* 2. Atur ulang layout utama agar memenuhi kertas A4 */
+    body,
+    .main-content,
+    .content-wrapper {
+        background: #fff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+    }
+
+    /* 3. Ubah Grid 2 Kolom menjadi susunan vertikal lurus */
+    .pesanan-detail-grid {
+        display: block !important;
+        width: 100% !important;
+    }
+
+    .grid-left,
+    .grid-right {
+        width: 100% !important;
+    }
+
+    /* 4. Hilangkan border kotak kartu agar terlihat seperti kertas dokumen resmi */
+    .detail-card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin-bottom: 40px !important;
+    }
+
+    .card-title {
+        font-size: 18px !important;
+        border-bottom: 2px solid #111 !important;
+        padding-bottom: 8px !important;
+    }
+
+    /* 5. Rapikan tabel produk saat dicetak */
+    .detail-item-table th {
+        background: #f0f0f0 !important;
+        color: #000 !important;
+        -webkit-print-color-adjust: exact; /* Memastikan background abu-abu ikut tercetak */
+        print-color-adjust: exact;
+    }
+
+    /* 6. Posisikan kotak summary total harga di sebelah kanan bawah */
+    .order-summary-box {
+        float: right !important;
+        width: 350px !important;
+        background: #fff !important;
+        border: 1px solid #eee !important;
+    }
+
+    /* 7. Setting ukuran kertas A4 dan margin cetak */
+    @page {
+        size: A4;
+        margin: 20mm 15mm 20mm 15mm;
+    }
+}

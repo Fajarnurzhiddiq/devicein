@@ -1,0 +1,186 @@
+/* Reset CSS Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #333;
+}
+
+/* ================= HEADER / NAVBAR ================= */
+.auth-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    border-bottom: 3px solid #ff0000; /* Garis merah di bawah */
+    border-bottom-left-radius: 20px; /* Lengkungan tepi */
+    border-bottom-right-radius: 20px;
+    margin-bottom: 80px; /* Jarak ke form di bawahnya */
+}
+
+.auth-nav-left {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-link {
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    color: #000;
+}
+
+.nav-link.active {
+    color: #ff0000; /* Warna merah untuk menu aktif */
+}
+
+.logo {
+    height: 35px;
+}
+
+.back-button img {
+    height: 24px;
+    cursor: pointer;
+}
+
+/* ================= LOGIN CONTAINER ================= */
+.login-main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.login-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px; /* Jarak antara Kiri, Garis, dan Kanan */
+    width: 100%;
+    max-width: 900px;
+}
+
+/* --- KIRI: Form Login --- */
+.login-form-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 400px;
+}
+
+.input-field {
+    width: 100%;
+    padding: 15px 20px;
+    background-color: #f2f2f2;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 15px; /* Jarak antar input */
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 15px;
+    background-color: #f2f2f2;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #e0e0e0;
+}
+
+.forgot-password {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.forgot-password a {
+    color: #ff0000; /* Tulisan Atur ulang warna merah */
+    text-decoration: none;
+}
+
+/* --- TENGAH: Garis Pemisah --- */
+.divider {
+    width: 1px;
+    height: 250px;
+    background-color: #666;
+}
+
+/* --- KANAN: Social Login --- */
+.social-login-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 300px;
+}
+
+.btn-social {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Memastikan isi ada di tengah */
+    position: relative; /* Agar icon bisa ditempatkan di pinggir secara absolut jika diperlukan */
+    width: 100%;
+    padding: 12px 20px;
+    background-color: #2b2b2b;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-social:hover {
+    background-color: #444;
+}
+
+.social-icon {
+    height: 20px;
+    position: absolute;
+    left: 20px; /* Menempatkan icon di sebelah kiri tombol */
+}
+
+.alert-error {
+    color: #ff0000;
+    font-size: 14px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.auth-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #000;
+}
+
+/* ================= RESPONSIVE (MOBILE) ================= */
+@media screen and (max-width: 767px) {
+    .login-container {
+        flex-direction: column; /* Mengubah susunan menjadi atas-bawah di HP */
+        gap: 30px;
+    }
+
+    .divider {
+        width: 100%;
+        height: 1px; /* Garis menjadi horizontal */
+    }
+
+    .auth-header {
+        padding: 15px 20px;
+        margin-bottom: 40px;
+    }
+}

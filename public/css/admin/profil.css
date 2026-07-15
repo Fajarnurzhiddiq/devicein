@@ -1,0 +1,276 @@
+/* ================== HALAMAN PROFIL PROFESSIONAL (profil.css) ================== */
+
+/* Layout & Typography Dasar */
+.mb-10 {
+    margin-bottom: 10px;
+}
+.mb-20 {
+    margin-bottom: 20px;
+}
+.mb-25 {
+    margin-bottom: 25px;
+}
+.mb-30 {
+    margin-bottom: 30px;
+}
+.mt-5 {
+    margin-top: 5px;
+}
+.mt-10 {
+    margin-top: 10px;
+}
+.mt-20 {
+    margin-top: 20px;
+}
+.pt-20 {
+    padding-top: 20px;
+}
+.text-muted {
+    color: #888;
+}
+.text-red {
+    color: #e74c3c;
+}
+
+.profile-container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* Komponen Card Universal (Kiri dan Kanan) */
+.profile-sidebar {
+    width: 340px;
+    flex-shrink: 0;
+}
+.profile-content {
+    flex: 1;
+}
+.profile-card {
+    background: #ffffff;
+    padding: 35px 30px;
+    border-radius: 16px;
+    border: 1px solid #eef0f2;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03); /* Soft shadow untuk kedalaman */
+}
+
+/* --- SIDEBAR KIRI (Foto Profil) --- */
+.text-center {
+    text-align: center;
+}
+.profile-img-preview {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 25px auto;
+    border-radius: 50%;
+    padding: 6px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08); /* Efek melayang elegan */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.profile-img-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.profile-name {
+    margin: 0 0 10px 0;
+    font-size: 22px;
+    color: #111;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+.badge-role {
+    display: inline-block;
+    background: #f0f4f8;
+    color: #3b82f6;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.divider {
+    height: 1px;
+    background: #f0f0f0;
+    width: 100%;
+}
+
+.profile-stats {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.stat-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+.stat-value {
+    font-size: 14px;
+    color: #222;
+    font-weight: 500;
+}
+
+/* --- KONTEN KANAN (Formulir) --- */
+.card-header {
+    border-bottom: 2px solid #f6f7f8;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+.card-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #111;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.label-optional {
+    font-size: 12px;
+    font-weight: normal;
+    color: #aaa;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+}
+.text-help {
+    display: block;
+    font-size: 12px;
+    color: #999;
+}
+
+/* Input Styling Modern */
+.input-modern {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #e2e5e8;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #333;
+    background: #fafbfc;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+.input-modern:focus {
+    outline: none;
+    border-color: #111;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(17, 17, 17, 0.06);
+}
+.input-modern::placeholder {
+    color: #bbb;
+}
+
+/* Custom File Input */
+.file-input {
+    padding: 8px;
+    background: #fff;
+    cursor: pointer;
+    border: 1px solid #e2e5e8;
+    border-radius: 10px;
+}
+.file-input::-webkit-file-upload-button {
+    background: #f0f4f8;
+    color: #3b82f6;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+    margin-right: 15px;
+    transition: 0.2s;
+}
+.file-input::-webkit-file-upload-button:hover {
+    background: #e0eaf5;
+}
+
+/* Tombol Submit Modern (MENGATASI BUTTON TANPA STYLE) */
+.form-actions {
+    border-top: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: flex-end;
+}
+.btn-save-modern {
+    background: #111;
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(17, 17, 17, 0.15);
+}
+.btn-save-modern:hover {
+    background: #333;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(17, 17, 17, 0.2);
+}
+.btn-save-modern:active {
+    transform: translateY(0);
+}
+
+/* Alert Styling (Lebih Soft) */
+.alert {
+    padding: 16px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+.alert-success {
+    background: #ecfdf5;
+    color: #059669;
+    border: 1px solid #a7f3d0;
+}
+.alert-danger {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+
+/* Responsif HP */
+@media (max-width: 900px) {
+    .profile-container {
+        flex-direction: column;
+    }
+    .profile-sidebar {
+        width: 100%;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}

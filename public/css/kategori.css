@@ -1,0 +1,236 @@
+/* ================= CONTAINER UTAMA ================= */
+.kategori-main {
+    padding: 40px 50px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.kategori-section {
+    margin-bottom: 60px; /* Jarak antar kategori */
+}
+
+/* ================= HEADER KATEGORI ================= */
+.kategori-header {
+    margin-bottom: 20px;
+}
+
+/* Label Kotak Merah */
+.kategori-badge {
+    background-color: #ff0000;
+    color: #fff;
+    font-weight: bold;
+    padding: 8px 30px;
+    border-radius: 8px;
+    display: inline-block;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+/* Garis abu-abu panjang di bawah label */
+.kategori-line {
+    width: 100%;
+    height: 2px;
+    background-color: #ccc;
+    margin-top: 10px;
+}
+
+/* ================= GRID KARTU PRODUK ================= */
+.kategori-grid {
+    display: grid;
+    /* Dibagi persis 5 kolom untuk PC Desktop */
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+/* Desain Kartu Produk (Grey Box) */
+.product-card {
+    background-color: #efefef;
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    position: relative; /* Agar posisi icon titik tiga bisa absolut di pojok */
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Kotak Putih Khusus Pembungkus Gambar */
+.product-image-box {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 180px; /* Tinggi seragam untuk gambar */
+    margin-bottom: 15px;
+}
+
+.product-image-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Gambar tidak akan gepeng */
+}
+
+.product-info {
+    text-align: center;
+    padding-bottom: 20px; /* Ruang untuk icon di bawah */
+}
+
+.product-info h4 {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.price {
+    font-size: 13px;
+    color: #555;
+    font-weight: 500;
+}
+
+/* Icon titik tiga di pojok kanan bawah */
+.product-options {
+    position: absolute;
+    bottom: 10px;
+    right: 15px;
+    cursor: pointer;
+}
+
+.icon-dots {
+    height: 30px;
+    width: 30px;
+    opacity: 0.6;
+}
+
+.icon-dots:hover {
+    opacity: 1;
+}
+
+/* ================= MINI POPUP OPTIONS ================= */
+
+/* Memastikan area klik ikon titik tiga lebih nyaman */
+
+/* Kotak Popup Melayang */
+.options-popup {
+    position: absolute;
+    bottom: 30px; /* Muncul tepat di atas ikon titik tiga */
+    right: 0;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15); /* Bayangan lembut */
+    width: 140px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 10; /* Memastikan tampil di atas elemen lain */
+
+    /* Animasi muncul */
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Menyembunyikan popup */
+.options-popup.hidden {
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none; /* Mencegah klik saat sedang tersembunyi */
+}
+
+/* Item di dalam popup */
+.popup-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    color: #333;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    background-color: #fff;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s;
+}
+
+.popup-item:last-child {
+    border-bottom: none;
+}
+
+.popup-item img {
+    height: 14px;
+    margin-right: 10px;
+    opacity: 0.7;
+}
+
+/* Efek hover saat item dipilih */
+.popup-item:hover {
+    background-color: #f9f9f9;
+    color: #ff0000;
+}
+
+.popup-item:hover img {
+    opacity: 1;
+}
+
+/* ================= KARTU LIHAT DETAIL ================= */
+.detail-card {
+    background-color: #efefef;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: #333;
+    transition: background-color 0.3s;
+}
+
+.detail-card:hover {
+    background-color: #e0e0e0;
+}
+
+.detail-content {
+    text-align: center;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.arrow-right {
+    display: block;
+    margin-top: 10px;
+    font-size: 20px;
+}
+
+/* Menghilangkan gaya link bawaan browser dan membuat area klik penuh */
+.product-main-link {
+    text-decoration: none;
+    color: inherit; /* Mengikuti warna teks induknya (#333) */
+    display: block; /* Penting: agar area klik meluas mengikuti besar konten */
+    height: 100%; /* Memastikan link memenuhi seluruh tinggi kartu */
+}
+
+/* ================= RESPONSIVE DESIGN ================= */
+@media screen and (max-width: 1199px) {
+    /* Untuk Tablet, bagi menjadi 3 kolom */
+    .kategori-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media screen and (max-width: 767px) {
+    /* Untuk Mobile, bagi menjadi 2 kolom */
+    .kategori-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .kategori-main {
+        padding: 20px;
+    }
+}

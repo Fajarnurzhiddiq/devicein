@@ -1,0 +1,33 @@
+/* Styling List Halaman Penuh */
+.notif-full-item {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    border-bottom: 1px solid #f5f5f5;
+    transition: 0.2s;
+}
+.notif-full-item:last-child {
+    border-bottom: none;
+}
+.notif-full-item:hover {
+    background: #fafbfc;
+}
+.notif-full-item.unread {
+    background: #f4f8fb;
+}
+.notif-full-item.unread strong {
+    color: #111;
+}
+.notif-full-item strong {
+    color: #555;
+    font-size: 15px;
+}
+.notif-full-content {
+    flex: 1;
+}
+.notif-full-content p {
+    margin: 0;
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+}
